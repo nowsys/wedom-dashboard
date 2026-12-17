@@ -143,18 +143,21 @@ async function render(){
     }else{
       const nq=b.qty+t.delta_qty; b.avg=nq? (b.qty*b.avg+t.delta_qty*t.price)/nq : 0; b.qty=nq;
     }
+    // 신호 일치 판정은 매수/매도(delta 부호)가 아니라 매매 후 포지션 방향 기준.
+    // 롱 축소 매도는 delta가 음수여도 여전히 롱이다.
+    t._posDir=Math.abs(b.qty*t.price)<10?0:Math.sign(b.qty);
     pts.push({v:d.start_equity+realized-fees});
   }
   pts.push({v:equity}); drawCurve(pts);
 
   const closed=wins+losses, wrate=closed?Math.round(wins/closed*100):null;
-  const sigTrades=d.trades.filter(t=>t.waveradar);
-  const agree=sigTrades.filter(t=>{const b=t.waveradar['1D']?.bias;return b&&((t.delta_qty>0)===(b==='LONG'));}).length;
+  const sigTrades=d.trades.filter(t=>t.waveradar&&t._posDir);
+  const agree=sigTrades.filter(t=>{const b=t.waveradar['1D']?.bias;return b&&((t._posDir>0)===(b==='LONG'));}).length;
   const stats=[
     ['실현손익','$'+signed(d.realized),closed?`청산 ${closed}회 · 승률 ${wrate}%`:'청산 기록 없음'],
     ['평가손익','$'+signed(unreal),'보유 포지션 기준'],
     ['누적 수수료·슬리피지','$'+fmt(d.fees),'매매 '+d.trades.length+'회'],
-    ['WaveRadar 일치',sigTrades.length?`${agree}/${sigTrades.length}`:'기록 중','매매 방향 vs 일봉 신호'],
+    ['WaveRadar 일치',sigTrades.length?`${agree}/${sigTrades.length}`:'기록 중','포지션 방향 vs 일봉 신호'],
   ];
   $('stats').innerHTML=stats.map(([l,v,dd])=>`<div class="card stat"><div class="label">${l}</div><div class="v">${v}</div><div class="d">${dd}</div></div>`).join('');
 
@@ -187,8 +190,9 @@ async function render(){
     [...d.trades].reverse().slice(0,15).map(t=>{
       const w=t.waveradar; let badge='<span style="color:var(--muted)">기록 전</span>';
       if(w){const b4=w['4H']?.bias,b1=w['1D']?.bias;
-        const same=b1&&((t.delta_qty>0)===(b1==='LONG'));
-        badge=`<span class="badge ${same?'agree':'dis'}">${b4||'-'} / ${b1||'-'} ${same?'일치':'반대'}</span>`;}
+        if(!t._posDir){badge=`<span class="badge">${b4||'-'} / ${b1||'-'} 청산</span>`;}
+        else{const same=b1&&((t._posDir>0)===(b1==='LONG'));
+        badge=`<span class="badge ${same?'agree':'dis'}">${b4||'-'} / ${b1||'-'} ${same?'일치':'반대'}</span>`;}}
       return `<tr><td>${new Date(t.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${t.symbol}</td><td class="${t.delta_qty>0?'up':'down'}">${t.delta_qty>0?'매수':'매도'} ${fmt(Math.abs(t.delta_qty),4)}</td><td>${fmt(t.price)}</td><td>${badge}</td></tr>`;
     }).join('');
 
