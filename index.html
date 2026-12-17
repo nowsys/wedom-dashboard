@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웨돔 모의매매 대시보드</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;margin:0;background:#0e1116;color:#e8ecf1}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:20px;margin:8px 0 2px}
+  .sub{color:#9aa7b4;font-size:13px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .card{background:#171c24;border:1px solid #242c38;border-radius:14px;padding:16px}
+  .label{color:#9aa7b4;font-size:12px}
+  .big{font-size:26px;font-weight:700;margin-top:4px}
+  .pos{color:#3fb97f}.neg{color:#e5534b}
+  h2{font-size:16px;margin:26px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 6px;border-bottom:1px solid #242c38;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#9aa7b4;font-weight:500}
+  .long{color:#3fb97f}.short{color:#e5534b}
+  footer{color:#9aa7b4;font-size:12px;margin-top:28px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <h1>웨돔 모의매매 대시보드</h1>
+  <div class="sub">실제 돈이 아닌 모의매매 · 가상 자본 $10,000 · <span id="asof">불러오는 중…</span></div>
+  <div class="grid">
+    <div class="card"><div class="label">가상 자산 (실시간 시세 반영)</div><div class="big" id="equity">–</div><div id="ret"></div></div>
+    <div class="card"><div class="label">실현손익</div><div class="big" id="realized">–</div></div>
+    <div class="card"><div class="label">누적 수수료</div><div class="big" id="fees">–</div></div>
+    <div class="card"><div class="label">WaveRadar BTC (일봉)</div><div class="big" id="wr">–</div><div id="wrsub"></div></div>
+  </div>
+  <h2>웨돔 현재 포지션</h2>
+  <div class="card"><table><thead><tr><th>종목</th><th>방향</th><th>수량</th><th>평단</th><th>청산가</th><th>추정 배율</th></tr></thead>
+  <tbody id="wedom"><tr><td colspan="6">불러오는 중…</td></tr></tbody></table></div>
+  <h2>모의 포지션</h2>
+  <div class="card"><table><thead><tr><th>종목</th><th>수량</th><th>평단</th><th>현재가</th><th>미실현손익</th></tr></thead>
+  <tbody id="paper"></tbody></table></div>
+  <h2>최근 모의 매매</h2>
+  <div class="card"><table><thead><tr><th>시각</th><th>종목</th><th>변화</th><th>가격</th><th>WaveRadar</th></tr></thead>
+  <tbody id="trades"></tbody></table></div>
+  <footer>
+    웨돔 포지션은 방송 화면에서 읽은 값이라 늦게 갱신될 수 있습니다. 추정 배율은 청산가 거리로 역산한 근사치입니다.<br>
+    모의 계좌 데이터(data.json)는 스냅샷입니다. 봇이 도는 컴퓨터에서 새로 뽑아 교체하면 갱신됩니다.
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d=2) => n == null ? "–" : n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls = n => n >= 0 ? "pos" : "neg";
+const OKX = { ANT: "ANTHROPIC" };
+async function price(symbol) {
+  const base = symbol.replace(/USDT$/, "");
+  const inst = (OKX[base] || base) + "-USDT-SWAP";
+  try {
+    const r = await fetch(`https://www.okx.com/api/v5/market/ticker?instId=${inst}`);
+    const d = await r.json();
+    return parseFloat(d.data[0].last);
+  } catch { return null; }
+}
+async function main() {
+  const data = await (await fetch("data.json")).json();
+  let equity = data.cash;
+  const paperRows = [];
+  for (const [sym, p] of Object.entries(data.positions)) {
+    const px = await price(sym);
+    if (px) equity += p.qty * px;
+    const upnl = px ? p.qty * (px - p.avg) : null;
+    paperRows.push(`<tr><td>${sym}</td><td>${fmt(p.qty,6)}</td><td>${fmt(p.avg)}</td><td>${fmt(px)}</td><td class="${upnl!=null?cls(upnl):''}">${upnl!=null?fmt(upnl):'–'}</td></tr>`);
+  }
+  $("paper").innerHTML = paperRows.join("") || '<tr><td colspan="5">포지션 없음</td></tr>';
+  $("equity").textContent = "$" + fmt(equity);
+  const ret = (equity / data.start_equity - 1) * 100;
+  $("ret").innerHTML = `<span class="${cls(ret)}">${ret>=0?"+":""}${fmt(ret)}%</span> <span style="color:#9aa7b4">시작 대비</span>`;
+  $("realized").innerHTML = `<span class="${cls(data.realized)}">$${fmt(data.realized)}</span>`;
+  $("fees").textContent = "$" + fmt(data.fees);
+  $("asof").textContent = `모의 계좌 스냅샷 ${data.generated_at.replace("T"," ").slice(0,16)}`;
+  $("trades").innerHTML = [...data.trades].reverse().slice(0,15).map(t => {
+    const wr = t.waveradar ? `4H ${t.waveradar["4H"].bias} · 1D ${t.waveradar["1D"].bias}` : "–";
+    return `<tr><td>${t.t.replace("T"," ").slice(5,16)}</td><td>${t.symbol}</td><td>${t.delta_qty>0?"+":""}${fmt(t.delta_qty,6)}</td><td>${fmt(t.price)}</td><td>${wr}</td></tr>`;
+  }).join("");
+  try {
+    const w = await (await fetch("/api/wedom")).json();
+    if (w.ok) {
+      $("wedom").innerHTML = w.positions.map(p =>
+        `<tr><td>${p.symbol}</td><td class="${p.side>0?'long':'short'}">${p.side>0?'롱':'숏'}</td><td>${fmt(p.qty,p.qty<10?2:0)}</td><td>${fmt(p.entry)}</td><td>${fmt(p.liq)}</td><td>${p.implied_lev ? p.implied_lev+"배" : "–"}</td></tr>`).join("")
+        || '<tr><td colspan="6">포지션 없음</td></tr>';
+      $("asof").textContent += ` · 웨돔 데이터 ${w.asof} 기준`;
+    } else throw 0;
+  } catch { $("wedom").innerHTML = '<tr><td colspan="6">웨돔 포지션을 불러오지 못했어요</td></tr>'; }
+  try {
+    const d = (await (await fetch("https://wave-radar-pi.vercel.app/api/quote?symbol=BTC&tf=1D&thr=8")).json()).data;
+    $("wr").innerHTML = `<span class="${d.trade_idea.bias==='LONG'?'long':'short'}">${d.trade_idea.bias}</span>`;
+    $("wrsub").textContent = `${d.elliott.kind} · 61.8% 자리 ${fmt(d.trade_idea.entry,0)}`;
+  } catch { $("wr").textContent = "–"; }
+}
+main();
+setInterval(main, 60000);
+</script>
+</body>
+</html>
