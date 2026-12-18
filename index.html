@@ -38,6 +38,8 @@ canvas{width:100%;height:180px;display:block}
 .vs .who{font-size:12px;color:var(--muted)}.vs .dir{font-size:22px;font-weight:800;margin-top:2px}
 footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
 a{color:var(--blue);text-decoration:none}
+.whale .v{font-size:19px}
+.grade{background:rgba(240,185,11,.14);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -77,6 +79,11 @@ a{color:var(--blue);text-decoration:none}
 <h2>최근 모의 매매 <span style="color:var(--muted);font-size:12px;font-weight:400">· 매매 순간의 WaveRadar 신호 함께 기록</span></h2>
 <div class="card" style="padding:6px 14px"><table id="tradeTable"></table></div>
 
+<h2>🐋 Hyperliquid 고래 모의추적 <span style="color:var(--muted);font-size:12px;font-weight:400">· 방향성 고래 5명, 각 가상 $10,000</span></h2>
+<div class="card" style="padding:14px 18px"><div id="whaleVerdict" style="font-size:14.5px;line-height:1.6">불러오는 중…</div></div>
+<section class="grid" id="whales"></section>
+<div class="note" id="whaleNote"></div>
+
 <footer>
   모의매매입니다. 실제 돈이 오가지 않으며, 수익을 보장하지 않습니다.<br>
   웨돔 포지션은 방송 화면에서 읽은 값이라 수십 분 늦을 수 있고, 그 지연까지 포함해 검증하는 실험입니다.
@@ -114,10 +121,11 @@ function drawCurve(points){
 }
 
 async function render(){
-  const [data,wedom,wr]=await Promise.all([
+  const [data,wedom,wr,wh]=await Promise.all([
     fetch('data.json?t='+Date.now()).then(r=>r.json()).catch(()=>DATA),
     fetch('/api/wedom').then(r=>r.json()).catch(()=>null),
     fetch('https://wave-radar-pi.vercel.app/api/quote?symbol=BTC&tf=1D&thr=8').then(r=>r.json()).catch(()=>null),
+    fetch('whales.json?t='+Date.now()).then(r=>r.json()).catch(()=>null),
   ]);
   if(data)DATA=data; if(!DATA)return;
   const d=DATA, prices={};
@@ -195,6 +203,27 @@ async function render(){
         badge=`<span class="badge ${same?'agree':'dis'}">${b4||'-'} / ${b1||'-'} ${same?'일치':'반대'}</span>`;}}
       return `<tr><td>${new Date(t.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${t.symbol}</td><td class="${t.delta_qty>0?'up':'down'}">${t.delta_qty>0?'매수':'매도'} ${fmt(Math.abs(t.delta_qty),4)}</td><td>${fmt(t.price)}</td><td>${badge}</td></tr>`;
     }).join('');
+
+  if(wh&&wh.whales&&wh.whales.length){
+    const wLong=wh.whales.reduce((a,w)=>a+w.long_notional,0),
+          wShort=wh.whales.reduce((a,w)=>a+w.short_notional,0),
+          whaleDir=wShort>wLong?'숏':'롱';
+    const wedomBtcDir=btc?(btc.side>0?'롱':'숏'):null;
+    $('whaleVerdict').innerHTML=wedomBtcDir
+      ?`웨돔은 BTC <b class="${wedomBtcDir==='롱'?'up':'down'}">${wedomBtcDir}</b>, 고래 5명은 합산 <b class="${whaleDir==='롱'?'up':'down'}">${whaleDir}</b> 쏠림 (롱 $${fmt(wLong,0)} vs 숏 $${fmt(wShort,0)}). `+
+       (wedomBtcDir!==whaleDir?'정반대 대결 구도예요. 누가 맞는지 기록 중입니다.':'같은 방향이에요.')
+      :`고래 5명 합산 ${whaleDir} 쏠림 (롱 $${fmt(wLong,0)} vs 숏 $${fmt(wShort,0)}).`;
+    $('whales').innerHTML=wh.whales.map(w=>{
+      const dir=w.short_notional>w.long_notional?'숏':'롱';
+      const top=w.top.map(t=>`${t.coin} ${t.side>0?'롱':'숏'}`).join(' · ');
+      return `<div class="card stat whale"><div class="label">${w.name} <span class="badge grade">신뢰도 ${w.grade}</span></div>`+
+        `<div class="v">$${fmt(w.equity)} <span class="${cls(w.ret_pct)}" style="font-size:14px">${signed(w.ret_pct)}%</span></div>`+
+        `<div class="d"><span class="badge ${dir==='롱'?'long':'short'}">${dir} 쏠림</span> 포지션 ${w.n_positions}개</div>`+
+        `<div class="d">주요: ${top||'없음'}</div>`+
+        `<div class="d">실현 $${signed(w.realized)} · 수수료 $${fmt(w.fees)}</div></div>`;
+    }).join('');
+    $('whaleNote').textContent=`고래 포지션은 Hyperliquid 공개 데이터 실시간 조회, 5분마다 모의 계좌에 반영. 고래 레버리지는 따라가지 않고 노출 100%로 제한. 신뢰도는 기록 기간·낙폭·손실 실현 패턴 기준 자체 평가. 마지막 체크 ${new Date(wh.last_check).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}.`;
+  }
 
   $('updated').textContent='갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 }
