@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-12-19T08:15:54+09:00",
+ "generated_at": "2026-12-19T08:20:50+09:00",
  "started": "2026-12-18T21:50:39+09:00",
- "last_check": "2026-12-19T08:15:54+09:00",
+ "last_check": "2026-12-19T08:20:49+09:00",
  "start_equity": 10000,
  "whales": [
   {
    "name": "0x218a…7da2",
    "grade": "하",
-   "equity": 9852.56,
-   "ret_pct": -1.47,
+   "equity": 9851.17,
+   "ret_pct": -1.49,
    "realized": -6.19,
    "fees": 2.68,
-   "unreal": -138.57,
+   "unreal": -139.96,
    "long_notional": 0,
-   "short_notional": 4901.84,
+   "short_notional": 4903.24,
    "exposure_multiple": 5.46,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 4901.84,
-     "upnl": -138.57
+     "notional": 4903.24,
+     "upnl": -139.96
     }
    ],
    "n_positions": 1,
@@ -29,32 +29,32 @@
   {
    "name": "BobbyBigSize",
    "grade": "중",
-   "equity": 9740.62,
-   "ret_pct": -2.59,
+   "equity": 9732.7,
+   "ret_pct": -2.67,
    "realized": -47.4,
    "fees": 6.89,
-   "unreal": -205.09,
-   "long_notional": 2061.49,
-   "short_notional": 7400.46,
-   "exposure_multiple": 5.36,
+   "unreal": -213.01,
+   "long_notional": 2060.52,
+   "short_notional": 7407.43,
+   "exposure_multiple": 5.37,
    "top": [
+    {
+     "coin": "SOL",
+     "side": -1,
+     "notional": 2268.11,
+     "upnl": -82.45
+    },
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 2263.47,
-     "upnl": -54.09
+     "notional": 2264.12,
+     "upnl": -54.74
     },
     {
      "coin": "ETH",
      "side": -1,
      "notional": 2263.47,
      "upnl": -107.93
-    },
-    {
-     "coin": "SOL",
-     "side": -1,
-     "notional": 2263.47,
-     "upnl": -77.81
     }
    ],
    "n_positions": 14,
@@ -63,14 +63,14 @@
   {
    "name": "0xdf95…7d72",
    "grade": "중하",
-   "equity": 9700.51,
-   "ret_pct": -2.99,
+   "equity": 9695.22,
+   "ret_pct": -3.05,
    "realized": -10.77,
    "fees": 4.49,
-   "unreal": -284.22,
-   "long_notional": 1079.48,
-   "short_notional": 7535.93,
-   "exposure_multiple": 9.2,
+   "unreal": -289.51,
+   "long_notional": 1081.31,
+   "short_notional": 7543.11,
+   "exposure_multiple": 9.26,
    "top": [
     {
      "coin": "ETH",
@@ -81,14 +81,14 @@
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 1924.01,
-     "upnl": -54.2
+     "notional": 1924.56,
+     "upnl": -54.75
     },
     {
      "coin": "HYPE",
      "side": -1,
-     "notional": 1528.99,
-     "upnl": -51.43
+     "notional": 1530.92,
+     "upnl": -53.35
     }
    ],
    "n_positions": 27,
@@ -97,26 +97,26 @@
   {
    "name": "0x45d2…4029",
    "grade": "중",
-   "equity": 9598.74,
-   "ret_pct": -4.01,
+   "equity": 9587.62,
+   "ret_pct": -4.12,
    "realized": -43.71,
    "fees": 5.9,
-   "unreal": -351.65,
+   "unreal": -362.77,
    "long_notional": 0,
-   "short_notional": 8936.93,
-   "exposure_multiple": 11.49,
+   "short_notional": 8948.08,
+   "exposure_multiple": 11.6,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 1108.57,
-     "upnl": -30.14
+     "notional": 1108.89,
+     "upnl": -30.45
     },
     {
      "coin": "HYPE",
      "side": -1,
-     "notional": 1073.91,
-     "upnl": -36.89
+     "notional": 1075.27,
+     "upnl": -38.24
     },
     {
      "coin": "ETH",
@@ -131,20 +131,20 @@
   {
    "name": "0xca49…53c8",
    "grade": "중하",
-   "equity": 9579.72,
-   "ret_pct": -4.2,
+   "equity": 9573.8,
+   "ret_pct": -4.26,
    "realized": -39.65,
    "fees": 5.88,
-   "unreal": -374.75,
+   "unreal": -380.67,
    "long_notional": 0,
-   "short_notional": 9617.34,
-   "exposure_multiple": 3.61,
+   "short_notional": 9623.25,
+   "exposure_multiple": 3.62,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 3493.88,
-     "upnl": -95.13
+     "notional": 3494.87,
+     "upnl": -96.13
     },
     {
      "coin": "ETH",
@@ -155,8 +155,8 @@
     {
      "coin": "SOL",
      "side": -1,
-     "notional": 1639.99,
-     "upnl": -66.4
+     "notional": 1643.35,
+     "upnl": -69.76
     }
    ],
    "n_positions": 5,
