@@ -72,6 +72,7 @@ a{color:var(--blue);text-decoration:none}
 
 <h2>웨돔 현재 포지션</h2>
 <div class="card" style="padding:6px 14px"><table id="wedomTable"></table></div>
+<div class="note" id="wedomExposure"></div>
 
 <h2>모의 포지션</h2>
 <div class="card" style="padding:6px 14px"><table id="paperTable"></table></div>
@@ -87,7 +88,8 @@ a{color:var(--blue);text-decoration:none}
 <footer>
   모의매매입니다. 실제 돈이 오가지 않으며, 수익을 보장하지 않습니다.<br>
   웨돔 포지션은 방송 화면에서 읽은 값이라 수십 분 늦을 수 있고, 그 지연까지 포함해 검증하는 실험입니다.
-  추정 배율은 평단–청산가 거리로 계산한 근사치입니다(교차 마진).<br>
+  추정 배율은 평단–청산가 거리로 계산한 근사치입니다(교차 마진).
+  가상계좌는 웨돔·고래 양쪽 다 노출 100% 이하로 제한한 방향 비교이며, 실제 노출 배수는 참고 표시입니다.<br>
   파동 신호: <a href="https://wave-radar-pi.vercel.app" target="_blank" rel="noopener">WaveRadar</a> · 60초마다 자동 갱신
 </footer>
 </main>
@@ -174,6 +176,22 @@ async function render(){
   $('wedomTable').innerHTML='<tr><th>종목</th><th>방향</th><th>수량</th><th>평단</th><th>청산가</th><th>추정 배율</th></tr>'+
     wp.map(p=>`<tr><td>${p.symbol}</td><td><span class="badge ${p.side>0?'long':'short'}">${p.side>0?'롱':'숏'}</span></td><td>${fmt(p.qty,p.qty<10?3:0)}</td><td>${fmt(p.entry)}</td><td>${fmt(p.liq)}</td><td>${p.implied_lev}배</td></tr>`).join('');
   const btc=wp.find(p=>p.symbol==='BTCUSDT');
+  // 웨돔 추정 노출: 실제 계좌자산을 모르므로 명목 합계 ÷ 청산가 거리 역산 증거금.
+  // 표의 종목별 추정 배율(평단–청산가 거리)과 다른, 계좌 전체 노출 추정이다.
+  {
+    let notional=0,margin=0;
+    for(const p of wp){
+      const pr=prices[p.symbol]??await price(p.symbol)??p.entry;
+      const n=Math.abs(p.qty)*pr; notional+=n;
+      if(p.implied_lev>0)margin+=n/p.implied_lev;
+    }
+    if(notional>0&&margin>0){
+      $('wedomExposure').innerHTML=
+        `웨돔 <b>추정 노출 약 ${fmt(notional/margin,1)}배</b> — 포지션 명목 합계 $${fmt(notional,0)} ÷ 청산가 거리로 역산한 증거금 약 $${fmt(margin,0)}. `+
+        `실제 계좌자산을 몰라 낸 추정이라, 미사용 잔고가 있으면 실제 노출은 더 낮아요. `+
+        `표의 종목별 추정 배율과는 다른 계좌 전체 기준이에요.`;
+    }
+  }
   if(btc){$('wedomDir').innerHTML=`<span class="${btc.side>0?'up':'down'}">${btc.side>0?'롱':'숏'}</span>`;
     $('wedomDetail').textContent=`BTC ${fmt(btc.qty,0)}개 · 평단 ${fmt(btc.entry,0)} · ${asof} 기준`;}
 
@@ -219,10 +237,11 @@ async function render(){
       return `<div class="card stat whale"><div class="label">${w.name} <span class="badge grade">신뢰도 ${w.grade}</span></div>`+
         `<div class="v">$${fmt(w.equity)} <span class="${cls(w.ret_pct)}" style="font-size:14px">${signed(w.ret_pct)}%</span></div>`+
         `<div class="d"><span class="badge ${dir==='롱'?'long':'short'}">${dir} 쏠림</span> 포지션 ${w.n_positions}개</div>`+
+        (w.exposure_multiple?`<div class="d">실제 노출 <b>${fmt(w.exposure_multiple,1)}배</b> <span style="color:var(--muted)">(실계좌 총노출÷자산)</span></div>`:'')+
         `<div class="d">주요: ${top||'없음'}</div>`+
         `<div class="d">실현 $${signed(w.realized)} · 수수료 $${fmt(w.fees)}</div></div>`;
     }).join('');
-    $('whaleNote').textContent=`고래 포지션은 Hyperliquid 공개 데이터 실시간 조회, 5분마다 모의 계좌에 반영. 고래 레버리지는 따라가지 않고 노출 100%로 제한. 신뢰도는 기록 기간·낙폭·손실 실현 패턴 기준 자체 평가. 마지막 체크 ${new Date(wh.last_check).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}.`;
+    $('whaleNote').textContent=`고래 포지션은 Hyperliquid 공개 데이터 실시간 조회, 5분마다 모의 계좌에 반영. 실제 노출 배수는 고래 실계좌의 총노출(포지션 명목 합계)÷perp 계좌자산이에요. 다만 가상계좌는 웨돔·고래 양쪽 다 노출 100% 이하로 제한한 방향 비교라, 실제 레버리지의 손익 크기는 재현되지 않아요. 신뢰도는 기록 기간·낙폭·손실 실현 패턴 기준 자체 평가. 마지막 체크 ${new Date(wh.last_check).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}.`;
   }
 
   $('updated').textContent='갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
