@@ -38,6 +38,9 @@ canvas{width:100%;height:180px;display:block}
 .vs .who{font-size:12px;color:var(--muted)}.vs .dir{font-size:22px;font-weight:800;margin-top:2px}
 footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
 a{color:var(--blue);text-decoration:none}
+.footer-links{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+.coffee-btn{display:inline-flex;align-items:center;gap:6px;background:#ffdd00;color:#000;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none}
+.footer-link{color:var(--blue);text-decoration:none;font-weight:600}
 .whale .v{font-size:19px}
 .grade{background:rgba(251,191,36,.16);color:var(--accent)}
 </style>
@@ -90,7 +93,17 @@ a{color:var(--blue);text-decoration:none}
   웨돔 포지션은 방송 화면에서 읽은 값이라 수십 분 늦을 수 있고, 그 지연까지 포함해 검증하는 실험입니다.
   추정 배율은 평단–청산가 거리로 계산한 근사치입니다(교차 마진).
   가상계좌는 웨돔·고래 양쪽 다 노출 100% 이하로 제한한 방향 비교이며, 실제 노출 배수는 참고 표시입니다.<br>
-  파동 신호: <a href="https://wave-radar-pi.vercel.app" target="_blank" rel="noopener">WaveRadar</a> · 검증 패키지: <a href="https://nowsys.gumroad.com/l/turtle-40-20-v2-1" target="_blank" rel="noopener">터틀 40/20</a> · <a href="https://buymeacoffee.com/waveradar" target="_blank" rel="noopener">커피 한 잔 후원</a> · 60초마다 자동 갱신
+  60초마다 자동 갱신
+  <div class="footer-links">
+    <span>만든 사람: <b style="color:var(--text)">3번고래추적자</b></span>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <a class="coffee-btn" href="https://buymeacoffee.com/waveradar" target="_blank" rel="noopener">☕ 커피 한 잔 후원</a>
+      <a class="footer-link" href="https://blog.naver.com/nowsys" target="_blank" rel="noopener">시황 블로그 보기 ↗</a>
+      <a class="footer-link" href="https://www.threads.com/@3whaletracker" target="_blank" rel="noopener">스레드 팔로우 ↗</a>
+      <a class="footer-link" href="https://wave-radar-pi.vercel.app" target="_blank" rel="noopener">WaveRadar ↗</a>
+      <a class="footer-link" href="https://nowsys.gumroad.com/l/turtle-40-20-v2-1" target="_blank" rel="noopener">터틀 40/20 ↗</a>
+    </div>
+  </div>
 </footer>
 </main>
 <script>
