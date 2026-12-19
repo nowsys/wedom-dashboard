@@ -1,20 +1,16 @@
 {
- "generated_at": "2026-12-19T01:06:30+09:00",
+ "generated_at": "2026-12-19T10:29:51+09:00",
  "started": "2026-12-15T16:40:09+09:00",
  "start_equity": 10000,
- "cash": 6734.435220949756,
+ "cash": 6278.970043881742,
  "positions": {
   "BTCUSDT": {
-   "qty": 0.09080805359737414,
+   "qty": 0.08950467775003734,
    "avg": 42898.50213351704
-  },
-  "ANTUSDT": {
-   "qty": -3.599458094673342,
-   "avg": 143.32133
   }
  },
- "realized": 145.96211796551512,
- "fees": 25.69942663298899,
+ "realized": 150.75172393177633,
+ "fees": 25.987959827166932,
  "last_wedom": [
   {
    "symbol": "BTCUSDT",
@@ -23,17 +19,9 @@
    "entry": 44005.4,
    "liq": 33331.0,
    "implied_lev": 4.1
-  },
-  {
-   "symbol": "ANTUSDT",
-   "side": -1,
-   "qty": 600.0,
-   "entry": 143.05,
-   "liq": 209.31,
-   "implied_lev": 2.2
   }
  ],
- "last_asof": "12-19 00:58",
+ "last_asof": "12-19 09:57",
  "trades": [
   {
    "t": "2026-12-15T16:40:13+09:00",
@@ -544,6 +532,62 @@
      "idea_sl": 1346.55,
      "fib618": 1380.469,
      "dist_fib618_pct": 7.55
+    }
+   }
+  },
+  {
+   "t": "2026-12-19T02:15:53+09:00",
+   "symbol": "ANTUSDT",
+   "delta_qty": 3.599458,
+   "price": 143.388672,
+   "fee": 0.26,
+   "wedom_asof": "12-19 01:58",
+   "waveradar": {
+    "4H": {
+     "price": 143.425,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 123.38,
+     "idea_sl": 117.7,
+     "fib618": 123.3763,
+     "dist_fib618_pct": 16.25
+    },
+    "1D": {
+     "price": 143.44,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 123.38,
+     "idea_sl": 117.7,
+     "fib618": 123.3763,
+     "dist_fib618_pct": 16.26
+    }
+   }
+  },
+  {
+   "t": "2026-12-19T10:29:48+09:00",
+   "symbol": "BTCUSDT",
+   "delta_qty": -0.001303,
+   "price": 46759.24628,
+   "fee": 0.03,
+   "wedom_asof": "12-19 09:57",
+   "waveradar": {
+    "4H": {
+     "price": 46708.36,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 44098.55,
+     "idea_sl": 43389.08,
+     "fib618": 44098.5454,
+     "dist_fib618_pct": 5.92
+    },
+    "1D": {
+     "price": 46750.28,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 43991.74,
+     "idea_sl": 43325.98,
+     "fib618": 43991.741,
+     "dist_fib618_pct": 6.27
     }
    }
   }
