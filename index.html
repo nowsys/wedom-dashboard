@@ -6,40 +6,40 @@
 <title>웨돔 모의매매 대시보드 — WaveRadar 신호 검증</title>
 <meta name="description" content="유튜버 웨돔의 공개 포지션을 가상 자금으로 따라가는 모의매매 기록과 WaveRadar 파동 신호 일치 여부 검증">
 <style>
-:root{--bg:#0b0e13;--card:#141a22;--card2:#1a212c;--line:#232d3a;--text:#e8edf3;--muted:#93a1b3;--up:#2ebd85;--down:#f6465d;--accent:#f0b90b;--blue:#4c8dff}
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;background:radial-gradient(900px 400px at 50% -100px,#16202e,var(--bg));color:var(--text)}
-main{max-width:920px;margin:0 auto;padding:22px 16px 56px}
-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
-h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+:root{--bg:#0b0f14;--card:#131922;--card2:#1b2330;--line:#253041;--text:#eef2f6;--muted:#93a1b5;--up:#2dd4bf;--down:#f87171;--accent:#fbbf24;--blue:#4d8eff}
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;background:var(--bg);color:var(--text)}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--up);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,189,133,.5)}70%{box-shadow:0 0 0 7px rgba(46,189,133,0)}100%{box-shadow:0 0 0 0 rgba(46,189,133,0)}}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:16px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}70%{box-shadow:0 0 0 7px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
 @media(max-width:640px){.hero{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .label{font-size:12px;color:var(--muted);letter-spacing:.04em}
 .equity{font-size:38px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .ret{font-size:16px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
 .stat .v{font-size:20px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums}
 .stat .d{font-size:12px;color:var(--muted);margin-top:2px}
 h2{font-size:16px;margin:26px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 th{color:var(--muted);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
-td{padding:9px 6px;border-bottom:1px solid #1b232f;text-align:right}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
-.long{background:rgba(46,189,133,.15);color:var(--up)}.short{background:rgba(246,70,93,.15);color:var(--down)}
-.agree{background:rgba(76,141,255,.16);color:var(--blue)}.dis{background:rgba(240,185,11,.14);color:var(--accent)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.long{background:rgba(45,212,191,.14);color:var(--up)}.short{background:rgba(248,113,113,.14);color:var(--down)}
+.agree{background:rgba(77,142,255,.14);color:var(--blue)}.dis{background:rgba(251,191,36,.16);color:var(--accent)}
 canvas{width:100%;height:180px;display:block}
 .note{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:14px}
 .vs{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.vs .side{flex:1;min-width:180px;background:#10161f;border:1px solid var(--line);border-radius:12px;padding:14px}
+.vs .side{flex:1;min-width:180px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px}
 .vs .who{font-size:12px;color:var(--muted)}.vs .dir{font-size:22px;font-weight:800;margin-top:2px}
 footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
 a{color:var(--blue);text-decoration:none}
 .whale .v{font-size:19px}
-.grade{background:rgba(240,185,11,.14);color:var(--accent)}
+.grade{background:rgba(251,191,36,.16);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -111,14 +111,14 @@ function drawCurve(points){
   const vals=points.map(p=>p.v),min=Math.min(...vals,10000),max=Math.max(...vals,10000),rg=(max-min)||1;
   const px=i=>pad+i*(W-2*pad)/(points.length-1), py=v=>H-pad-(v-min)/rg*(H-2*pad);
   x.strokeStyle='rgba(147,161,179,.35)';x.setLineDash([5,5]);x.beginPath();x.moveTo(pad,py(10000));x.lineTo(W-pad,py(10000));x.stroke();x.setLineDash([]);
-  const last=vals[vals.length-1],col=last>=10000?'#2ebd85':'#f6465d';
+  const last=vals[vals.length-1],col=last>=10000?'#2dd4bf':'#f87171';
   const grad=x.createLinearGradient(0,0,0,H);grad.addColorStop(0,col+'55');grad.addColorStop(1,col+'00');
   x.beginPath();points.forEach((p,i)=>i?x.lineTo(px(i),py(p.v)):x.moveTo(px(i),py(p.v)));
   x.lineTo(px(points.length-1),H-pad);x.lineTo(px(0),H-pad);x.closePath();x.fillStyle=grad;x.fill();
   x.beginPath();points.forEach((p,i)=>i?x.lineTo(px(i),py(p.v)):x.moveTo(px(i),py(p.v)));
   x.strokeStyle=col;x.lineWidth=3;x.lineJoin='round';x.stroke();
   x.fillStyle=col;x.beginPath();x.arc(px(points.length-1),py(last),5,0,7);x.fill();
-  x.fillStyle='#93a1b3';x.font='20px system-ui';
+  x.fillStyle='#93a1b5';x.font='20px system-ui';
   x.fillText('$'+fmt(max,0),pad,22);x.fillText('$'+fmt(min,0),pad,H-6);
 }
 
