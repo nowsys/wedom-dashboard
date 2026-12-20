@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-12-20T11:20:16+09:00",
+ "generated_at": "2026-12-20T11:25:15+09:00",
  "started": "2026-12-18T21:50:39+09:00",
- "last_check": "2026-12-20T11:20:16+09:00",
+ "last_check": "2026-12-20T11:25:14+09:00",
  "start_equity": 10000,
  "whales": [
   {
    "name": "0x218a…7da2",
    "grade": "하",
-   "equity": 9739.39,
-   "ret_pct": -2.61,
+   "equity": 9737.83,
+   "ret_pct": -2.62,
    "realized": -26.37,
    "fees": 2.98,
-   "unreal": -231.26,
+   "unreal": -232.82,
    "long_notional": 0,
-   "short_notional": 4858.17,
-   "exposure_multiple": 4.98,
+   "short_notional": 4859.73,
+   "exposure_multiple": 5.0,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 4858.17,
-     "upnl": -231.26
+     "notional": 4859.73,
+     "upnl": -232.82
     }
    ],
    "n_positions": 1,
@@ -29,20 +29,20 @@
   {
    "name": "0xdf95…7d72",
    "grade": "중하",
-   "equity": 9556.16,
-   "ret_pct": -4.44,
+   "equity": 9557.72,
+   "ret_pct": -4.42,
    "realized": -10.13,
    "fees": 4.85,
-   "unreal": -428.86,
-   "long_notional": 836.75,
-   "short_notional": 7688.76,
-   "exposure_multiple": 9.19,
+   "unreal": -427.29,
+   "long_notional": 837.39,
+   "short_notional": 7687.83,
+   "exposure_multiple": 9.23,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 1971.44,
-     "upnl": -94.74
+     "notional": 1972.07,
+     "upnl": -95.37
     },
     {
      "coin": "ETH",
@@ -53,8 +53,8 @@
     {
      "coin": "HYPE",
      "side": -1,
-     "notional": 1526.38,
-     "upnl": -48.81
+     "notional": 1524.39,
+     "upnl": -46.83
     }
    ],
    "n_positions": 29,
@@ -63,26 +63,26 @@
   {
    "name": "BobbyBigSize",
    "grade": "중",
-   "equity": 9526.65,
-   "ret_pct": -4.73,
+   "equity": 9526.17,
+   "ret_pct": -4.74,
    "realized": -124.33,
    "fees": 8.38,
-   "unreal": -340.64,
-   "long_notional": 2875.85,
-   "short_notional": 6473.3,
-   "exposure_multiple": 5.89,
+   "unreal": -341.12,
+   "long_notional": 2875.63,
+   "short_notional": 6473.56,
+   "exposure_multiple": 5.91,
    "top": [
-    {
-     "coin": "SOL",
-     "side": -1,
-     "notional": 1951.56,
-     "upnl": -131.6
-    },
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 1951.25,
-     "upnl": -83.93
+     "notional": 1951.88,
+     "upnl": -84.55
+    },
+    {
+     "coin": "SOL",
+     "side": -1,
+     "notional": 1951.79,
+     "upnl": -131.83
     },
     {
      "coin": "ETH",
@@ -97,20 +97,20 @@
   {
    "name": "0x45d2…4029",
    "grade": "중",
-   "equity": 9407.89,
-   "ret_pct": -5.92,
+   "equity": 9406.67,
+   "ret_pct": -5.93,
    "realized": -129.54,
    "fees": 7.4,
-   "unreal": -455.18,
+   "unreal": -456.39,
    "long_notional": 0,
-   "short_notional": 8935.32,
-   "exposure_multiple": 14.15,
+   "short_notional": 8936.51,
+   "exposure_multiple": 14.07,
    "top": [
     {
-     "coin": "HYPE",
+     "coin": "BTC",
      "side": -1,
-     "notional": 952.18,
-     "upnl": -25.17
+     "notional": 951.9,
+     "upnl": -37.29
     },
     {
      "coin": "ETH",
@@ -119,10 +119,10 @@
      "upnl": -57.87
     },
     {
-     "coin": "BTC",
+     "coin": "HYPE",
      "side": -1,
-     "notional": 951.59,
-     "upnl": -36.98
+     "notional": 950.94,
+     "upnl": -23.93
     }
    ],
    "n_positions": 21,
@@ -131,13 +131,13 @@
   {
    "name": "0xca49…53c8",
    "grade": "중하",
-   "equity": 9326.81,
-   "ret_pct": -6.73,
+   "equity": 9325.44,
+   "ret_pct": -6.75,
    "realized": -125.04,
    "fees": 7.06,
-   "unreal": -541.09,
+   "unreal": -542.46,
    "long_notional": 0,
-   "short_notional": 9340.63,
+   "short_notional": 9342.02,
    "exposure_multiple": 3.54,
    "top": [
     {
@@ -149,14 +149,14 @@
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 3413.41,
-     "upnl": -147.19
+     "notional": 3414.51,
+     "upnl": -148.29
     },
     {
      "coin": "SOL",
      "side": -1,
-     "notional": 1584.13,
-     "upnl": -115.38
+     "notional": 1584.31,
+     "upnl": -115.56
     }
    ],
    "n_positions": 5,
