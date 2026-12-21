@@ -1,51 +1,39 @@
 {
- "generated_at": "2026-12-22T00:44:09+09:00",
+ "generated_at": "2026-12-22T02:15:56+09:00",
  "started": "2026-12-15T16:40:09+09:00",
  "start_equity": 10000,
- "cash": 1739.7985295899366,
+ "cash": 4175.267336794863,
  "positions": {
   "BTCUSDT": {
    "qty": 0.09108344275428808,
    "avg": 42973.13132038306
   },
   "ETHUSDT": {
-   "qty": 2.2351864800976546,
+   "qty": 1.4004980030963459,
    "avg": 1481.3392891038563
-  },
-  "ANTUSDT": {
-   "qty": 8.41985242567941,
-   "avg": 138.457686
   }
  },
- "realized": 165.45393657609796,
- "fees": 28.47471482694283,
+ "realized": 199.89096889105693,
+ "fees": 29.693058402332987,
  "last_wedom": [
   {
    "symbol": "BTCUSDT",
    "side": 1,
    "qty": 50.0,
    "entry": 44005.4,
-   "liq": 33331.0,
-   "implied_lev": 4.1
-  },
-  {
-   "symbol": "ANTUSDT",
-   "side": 1,
-   "qty": 3700.0,
-   "entry": 141.93,
-   "liq": 62.6,
-   "implied_lev": 1.8
+   "liq": 37917.7,
+   "implied_lev": 7.2
   },
   {
    "symbol": "ETHUSDT",
    "side": 1,
-   "qty": 160.0,
-   "entry": 1480.97,
-   "liq": 1239.1,
+   "qty": 100.0,
+   "entry": 1481.35,
+   "liq": 1237.88,
    "implied_lev": 6.1
   }
  ],
- "last_asof": "12-21 23:58",
+ "last_asof": "12-22 01:59",
  "trades": [
   {
    "t": "2026-12-15T16:40:13+09:00",
@@ -806,6 +794,62 @@
      "idea_sl": 1364.27,
      "fib618": 1412.1103,
      "dist_fib618_pct": 4.54
+    }
+   }
+  },
+  {
+   "t": "2026-12-22T02:15:53+09:00",
+   "symbol": "ANTUSDT",
+   "delta_qty": -8.419852,
+   "price": 142.86142199999998,
+   "fee": 0.6,
+   "wedom_asof": "12-22 01:59",
+   "waveradar": {
+    "4H": {
+     "price": 142.89,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "SHORT",
+     "idea_entry": 148.61,
+     "idea_sl": 151.85,
+     "fib618": 148.6059,
+     "dist_fib618_pct": -3.85
+    },
+    "1D": {
+     "price": 142.898,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "SHORT",
+     "idea_entry": 148.61,
+     "idea_sl": 151.85,
+     "fib618": 148.6059,
+     "dist_fib618_pct": -3.84
+    }
+   }
+  },
+  {
+   "t": "2026-12-22T02:15:54+09:00",
+   "symbol": "ETHUSDT",
+   "delta_qty": -0.834688,
+   "price": 1478.1743060000001,
+   "fee": 0.62,
+   "wedom_asof": "12-22 01:59",
+   "waveradar": {
+    "4H": {
+     "price": 1477.54,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 1412.02,
+     "idea_sl": 1364.19,
+     "fib618": 1412.0245,
+     "dist_fib618_pct": 4.64
+    },
+    "1D": {
+     "price": 1478.05,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 1412.11,
+     "idea_sl": 1364.27,
+     "fib618": 1412.1103,
+     "dist_fib618_pct": 4.67
     }
    }
   }
