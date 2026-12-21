@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-20T13:16:53+09:00",
+ "generated_at": "2026-12-21T13:39:16+09:00",
  "started": "2026-12-15T16:40:09+09:00",
  "start_equity": 10000,
- "cash": 6264.448883390573,
+ "cash": 6218.899795770787,
  "positions": {
   "BTCUSDT": {
-   "qty": 0.08998801564790394,
-   "avg": 42939.0058593454
+   "qty": 0.09108344275428808,
+   "avg": 42973.13132038306
   }
  },
- "realized": 160.75109942866112,
- "fees": 26.129174058738897,
+ "realized": 165.45393657609796,
+ "fees": 26.236283409561096,
  "last_wedom": [
   {
    "symbol": "BTCUSDT",
@@ -21,7 +21,7 @@
    "implied_lev": 4.1
   }
  ],
- "last_asof": "12-20 12:59",
+ "last_asof": "12-21 12:57",
  "trades": [
   {
    "t": "2026-12-15T16:40:13+09:00",
@@ -632,6 +632,50 @@
      "idea_sl": 43453.8,
      "fib618": 44219.8995,
      "dist_fib618_pct": 4.93
+    }
+   }
+  },
+  {
+   "t": "2026-12-21T12:45:51+09:00",
+   "symbol": "BTCUSDT",
+   "delta_qty": 0.00295,
+   "price": 44014.20108,
+   "fee": 0.06,
+   "wedom_asof": "12-21 11:56",
+   "waveradar": {
+    "4H": {
+     "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "1D": {
+     "error": "<urlopen error [Errno 111] Connection refused>"
+    }
+   }
+  },
+  {
+   "t": "2026-12-21T13:39:14+09:00",
+   "symbol": "BTCUSDT",
+   "delta_qty": -0.001854,
+   "price": 45509.29632,
+   "fee": 0.04,
+   "wedom_asof": "12-21 12:57",
+   "waveradar": {
+    "4H": {
+     "price": 45496.6,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 44370.27,
+     "idea_sl": 43541.3,
+     "fib618": 44370.2668,
+     "dist_fib618_pct": 2.54
+    },
+    "1D": {
+     "price": 45496.6,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 44365.96,
+     "idea_sl": 43535.62,
+     "fib618": 44365.9638,
+     "dist_fib618_pct": 2.55
     }
    }
   }
