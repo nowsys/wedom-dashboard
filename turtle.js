@@ -24,6 +24,58 @@ function performanceFor(a,n){
   const gain=closed.reduce((s,x)=>s+Math.max(x,0),0),loss=closed.reduce((s,x)=>s-Math.min(x,0),0);
   return [closed.length?fmt(100*closed.filter(x=>x>0).length/closed.length,1)+'%':'—',loss?fmt(gain/loss):'—'];
 }
+const baselineBp=4.5;
+function slipStats(rows,strategy,action='all'){
+  let count=0,total=0,notional=0,cost=0,over=0,invalid=0;
+  const seen=new Set();
+  for(const r of rows){
+    if(r.strategy!==strategy||!r.fill||(action!=='all'&&r.action!==action)||seen.has(r.id))continue;
+    const {price,qty}=r.fill;
+    if(!['buy','sell'].includes(r.side)||![price,qty,r.reference].every(v=>Number.isFinite(v)&&v>0)){
+      invalid++;continue;
+    }
+    seen.add(r.id);
+    const amount=r.reference*qty;
+    const loss=(price-r.reference)*qty*(r.side==='buy'?1:-1);
+    const bp=loss/amount*10000;
+    count++;total+=bp;notional+=amount;cost+=loss;
+    if(bp>baselineBp+1e-8)over++;
+  }
+  if(!count)return {count,invalid};
+  const weighted=cost/notional*10000;
+  return {count,invalid,mean:total/count,weighted,over,delta:weighted-baselineBp,
+    extra:cost-notional*baselineBp/10000};
+}
+function slippage(){
+  if(!data)return;
+  const feed=data.executions,box=$('slipRows'),note=$('slipNote');
+  if(!feed||feed.start!==data.start){
+    box.replaceChildren();note.textContent='신호·체결 데이터 연결 대기 중';return;
+  }
+  const signed=(v,unit)=> (v>=.005?'+':'')+fmt(Math.abs(v)<.005?0:v)+unit;
+  const delta=(v,unit)=>'<span class="'+(v>=.005?'warn':v<=-.005?'ok':'')+'">'+signed(v,unit)+'</span>';
+  const action=$('slipFilter').value;
+  const summaries=['40','55','legacy'].map((key,i)=>{
+    const rows=i===2?feed.legacy:feed.signals;
+    const s=slipStats(rows,key,action);
+    const expected=i===2?data.existing.fills:data.accounts[i].fills;
+    const incomplete=slipStats(rows,key).count!==expected;
+    return {...s,incomplete,title:i===2?'기존 40/20 · 참고':label(+key)};
+  });
+  const columns=['전략','체결','건별 평균','금액 가중평균','4.5 bp 대비','비용 차이','4.5 bp 초과'];
+  const rows=summaries.map(s=>[s.title,s.count+'건',...(s.count?
+    [signed(s.mean,' bp'),signed(s.weighted,' bp'),delta(s.delta,' bp'),delta(s.extra,' USDT'),s.over+' / '+s.count]:
+    [s.invalid||s.incomplete?'자료 부족':'체결 대기','—','—','—','—'])]);
+  const html=table(columns,rows);
+  if(box.dataset.html!==html){box.innerHTML=html;box.dataset.html=html}
+  const [a,b]=summaries;
+  const lag=age(feed.at)>60||feed.counts.some((n,i)=>n!==data.accounts[i].signals);
+  note.textContent=(lag?'동기화 지연 · ':'')+
+    (a.count&&b.count?'금액 가중평균 차이 (55/20 − 40/20) '+signed(b.weighted-a.weighted,' bp'):'두 비교 계좌에 선택한 유형의 체결이 있어야 전략 간 차이를 계산합니다.')+
+    (summaries.some(s=>s.incomplete||s.invalid)?' 일부 기록 누락 또는 동기화 중입니다. 확인된 체결만 집계합니다.':'');
+}
+$('slipFilter').onchange=slippage;
+
 function records(){
   if(!data)return;
   const f=data.executions,filter=$('filter').value;
@@ -128,7 +180,7 @@ function render(){
   $('old').textContent=fmt(o.equity)+' USDT · '+pct(ret(o.equity))+' · 체결 '+o.fills+'건 · '+date(o.at);
   const events=(d.history?.events||[]).filter(x=>x[2]!=='signal').slice(-10).reverse();
   $('events').innerHTML=events.length?table(['관측 시각','전략','상태'],events.map(([t,n,k,v])=>[date(t),label(n),k==='gap'?'공백 '+v+'회':'정상 복귀'])):'<p>저장된 공백·복구 이력이 없습니다.</p>';
-  market();records();draw();
+  market();records();draw();slippage();
 }
 function health(){
   const d=data,el=$('health');
