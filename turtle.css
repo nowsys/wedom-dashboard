@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--ink:#eff5fc;--sub:#a0afc1;--line:#263345;--blue:#7cb7ff;--mint:#49dfbd;--gold:#ffca67}
+*{box-sizing:border-box}body{margin:0;background:#0b1017;color:var(--ink);font:14px/1.6 system-ui,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:auto}nav,.row,header,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid var(--line);color:var(--sub);font-size:12px;letter-spacing:1px}a{color:var(--blue);text-decoration:none;letter-spacing:0}
+header{margin-top:24px}h1,h2,p{margin:0}h1{letter-spacing:-1px;font-size:28px}h2,summary{font-size:17px;font-weight:700}summary{cursor:pointer}
+p,small,footer,.stats{font-size:12.5px;color:var(--sub)}p{margin-top:9px}footer{padding:24px 0 40px}
+#health{border-radius:20px;background:#202b39;padding:6px 12px;font-size:12px}.warn{color:var(--gold)}.ok,em{color:var(--mint)}strong{color:var(--blue)}em{font-style:normal;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}article,section,details{min-width:0;background:#131c27;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:16px}article{border-top:3px solid var(--blue)}article+article{border-color:var(--line);border-top:3px solid var(--mint)}
+.big{font-size:30px;letter-spacing:-.7px;font-weight:750;margin:10px 0}.stats{border-top:1px solid var(--line);padding-top:12px}.stats b{display:block;font-size:15px;color:var(--ink)}
+button,select{background:#1b2736;border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:7px 12px;cursor:pointer}button[aria-pressed=true]{color:#0b1017;background:var(--blue);font-weight:700}
+#legend{font-size:13px;margin:10px 0}#graph{position:relative}canvas{display:block;height:228px;width:100%;touch-action:pan-y}output{position:absolute;top:0;background:#09111eee;padding:8px;border-radius:7px;font-size:12px;white-space:pre;pointer-events:none}
+.scroll{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--sub);font-weight:500}td:first-child,th:first-child{text-align:left}#system{margin-top:14px}#old{margin-top:10px}
+@media(max-width:720px){.pair{grid-template-columns:1fr;gap:0}article,section,details{padding:14px}nav span{font-size:10px}h1{font-size:24px}.big{font-size:26px}.stats{gap:9px}button{padding:7px 10px}canvas{height:190px}}
