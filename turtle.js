@@ -167,6 +167,65 @@ function draw(){
   };
   c.onpointerleave=()=>document.querySelector('output').hidden=true;
 }
+const assets=['BTCUSDT','ETHUSDT','SOLUSDT'];
+function sampleCounts(d,i){
+  const a=d.accounts[i],base=d.progress?.accounts[i],f=d.executions;
+  const pairs=Object.fromEntries(assets.map(k=>[k,[...(base?.counts[k]||[0,0])]]));
+  const seen=new Set();
+  for(const r of f?.signals||[]){
+    if(r.strategy!==(i?'55':'40')||!r.fill||r.id<=(base?.last||0)||seen.has(r.id))continue;
+    if(!pairs[r.symbol]||!['entry','exit'].includes(r.action))return null;
+    seen.add(r.id);
+    pairs[r.symbol][r.action==='entry'?0:1]++;
+  }
+  let entry=0,exit=0,closed=0;
+  for(const k of assets){
+    const [en,ex]=pairs[k],finished=en-(a.positions[k]?1:0);
+    if(finished<0||finished>ex||(!en&&ex))return null;
+    entry+=en;exit+=ex;closed+=finished;
+  }
+  if(entry+exit!==a.fills||closed<(base?.closed||0))return null;
+  return {pairs,entry,exit,closed,covered:assets.filter(k=>pairs[k].every(x=>x>0)).length};
+}
+function progressView(){
+  const d=data,base=d.progress;
+  const done=base?.completed||0,target=done+30;
+  const elapsed=Math.max(0,d.at-d.start),left=Math.max(0,30*24*H-elapsed);
+  const duration=ms=>Math.floor(ms/(24*H))+'일 '+Math.floor(ms/H%24)+'시간';
+  const meter=(value,max,name)=>'<progress aria-label="'+name+'" value="'+Math.min(value,max)+'" max="'+max+'"></progress>';
+  const counts=[0,1].map(i=>sampleCounts(d,i));
+  const pending=[];
+  if(left)pending.push('관측 '+duration(Math.ceil(left/H)*H)+' 남음');
+  const lag=failed||age(d.at)>60||!d.existing.connected||age(d.existing.at)>60||
+    !d.executions||age(d.executions.at)>60||d.accounts.some((a,i)=>!a.ready||a.halted||a.frozen.length||a.equity==null||d.executions.counts[i]!==a.signals);
+  const missing=!base||base.start!==d.start||age(base.at)>36*3600;
+  $('duration').innerHTML='<div class="row"><span>공통 관측 '+duration(elapsed)+' / 30일</span><small>'+
+    (left?'최소 기간 충족 '+date(d.start+720*H)+' KST':'관측 기간 충족')+'</small></div>'+meter(elapsed,720*H,'공통 관측 기간');
+  $('samples').innerHTML=counts.map((s,i)=>{
+    const n=i?55:40,a=d.accounts[i],name=n+'/20';
+    const head='<article><div class="row">'+label(n)+'<b>체결 '+a.fills+'건</b></div>';
+    if(!s){pending.push(name+' 기록 대조 필요');return head+'<p>전체 체결 내역을 확인할 수 없어 종료 수 집계를 보류합니다.</p></article>'}
+    const need=Math.max(0,target-s.closed);
+    if(need)pending.push(name+' 종료 '+need+'회 남음');
+    const chips=assets.map(k=>{
+      const [en,ex]=s.pairs[k];
+      return '<span class="'+(en&&ex?'ok':'')+'">'+k.slice(0,-4)+' · '+(en&&ex?'충족':en?'청산 대기':'진입 대기')+'</span>';
+    }).join('');
+    return head+'<p>진입 '+s.entry+'건 · 청산 '+s.exit+'건 · 보유 '+Object.keys(a.positions).length+'종목</p>'+
+      '<div class="row"><span class="counts">종료 '+s.closed+' / '+target+'회</span><small>'+(need?need+'회 남음':'목표 충족')+'</small></div>'+
+      meter(s.closed,target,name+' 종료 거래')+'<p>종목별 진입·청산 충족 '+s.covered+' / 3</p><div class="tokens">'+chips+'</div></article>';
+  }).join('');
+  const ok=counts.every(s=>s&&s.closed>=target&&s.covered===3)&&!left;
+  const blocked=lag||missing||counts.some(s=>!s);
+  $('gate').className=blocked?'warn':ok?'ok':'';
+  $('gate').textContent=blocked?'동기화 확인 필요':ok?'다음 일일 검증 대상':'표본 수집 중';
+  if(missing)pending.push('일일 집계 확인 전 · 첫 기준 표시');
+  if(lag)pending.push('운용 상태 또는 시세 확인 필요');
+  if(counts.some(s=>s&&s.covered<3))pending.push('종목별 조건 미충족');
+  $('remaining').textContent=pending.join(' · ')||'수치 조건 충족 · 다음 일일 점검에서 원장을 대조한 뒤 실행합니다.';
+  $('audit').textContent=(base?'누적 기록 확인 '+date(base.at)+' KST · ':'')+(done?'최근 완료 기준 '+done+'회':'완료된 백테스트 '+(base?'없음':'확인 대기'))+' · 이후 체결은 실시간 요약으로 보완합니다.';
+}
+
 function render(){
   const d=data,o=d.existing,bt=[[210.89,-38.09,37.56,1.206,663],[229.69,-36.59,37.43,1.270,569]],rows=[];
   $('stamp').textContent='공통 시작 '+date(d.start)+' · 각 10,000 USDT · 무포지션 출발　/　최근 평가 '+date(d.at)+' KST';
@@ -193,8 +252,8 @@ async function update(){
   try{
     const r=await fetch('/api/turtle?history=1',{cache:'no-store',signal:AbortSignal.timeout(10000)});
     if(!r.ok)throw Error();
-    data=await r.json();render();failed=false;
-  }catch{failed=true;if(!data)$('stamp').textContent='모의 계좌 데이터를 기다리고 있습니다. 15초 후 다시 조회합니다.'}
+    data=await r.json();render();failed=false;progressView();
+  }catch{failed=true;if(data)progressView();if(!data)$('stamp').textContent='모의 계좌 데이터를 기다리고 있습니다. 15초 후 다시 조회합니다.'}
   health();
 }
 const symbols=['BTCUSDT','ETHUSDT','SOLUSDT'];

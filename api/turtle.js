@@ -59,7 +59,8 @@ export default async function handler(req, res) {
     const history=await getCache().get(historyKey(data)).catch(()=>null);
     const feed=await getCache().get('turtle-execution-v1').catch(()=>null);
     const executions=feed?.start===data.start ? feed : null;
-    return res.status(200).json({...data,history,executions});
+    const progress=await getCache().get('progress-v1-'+data.start).catch(()=>null);
+    return res.status(200).json({...data,history,executions,progress});
   }
   return data ? res.status(200).json(data) : res.status(503).json({waiting:true});
 }
