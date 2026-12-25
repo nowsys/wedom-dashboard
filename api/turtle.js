@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       return res.status(403).end();
     }
     const d = JSON.parse(raw);
-    if (!Number.isSafeInteger(d.at) || Math.abs(Date.now()-d.at)>60000) return res.status(400).end();
+    if (!Array.isArray(d.accounts) || !Number.isSafeInteger(d.at) || Math.abs(Date.now()-d.at)>60000) return res.status(400).end();
     const cache = getCache();
     const old = await cache.get(name);
     if (!old || old.at < d.at) {
@@ -57,7 +57,9 @@ export default async function handler(req, res) {
   const data = await getCache().get(name);
   if(data && req.query.history==='1'){
     const history=await getCache().get(historyKey(data)).catch(()=>null);
-    return res.status(200).json({...data,history});
+    const feed=await getCache().get('turtle-execution-v1').catch(()=>null);
+    const executions=feed?.start===data.start ? feed : null;
+    return res.status(200).json({...data,history,executions});
   }
   return data ? res.status(200).json(data) : res.status(503).json({waiting:true});
 }

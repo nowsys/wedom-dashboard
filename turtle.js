@@ -26,11 +26,42 @@ function performanceFor(a,n){
 }
 function records(){
   if(!data)return;
-  const n=+$('filter').value;
-  const rows=fills().map(f=>[f.at,f.n,f.symbol.slice(0,-4),f.qty>0?'매수':'매도',Math.abs(f.qty),fmt(f.price),'—']);
-  for(const [t,k,type,count] of data.history?.events||[])if(type==='signal')rows.push([t,k,'—','신호 '+count+'건','—','—','—']);
-  const filtered=rows.filter(r=>!n||r[1]===n).sort((a,b)=>b[0]-a[0]);
-  $('trades').innerHTML=filtered.length?table(['관측 시각','전략','종목','유형','수량','체결가','슬리피지'],filtered.map(([t,k,...rest])=>[date(t),label(k),...rest])):'<p>표시할 신호·체결 기록이 없습니다.</p>';
+  const f=data.executions,filter=$('filter').value;
+  const reason=k=>({stale_or_missing_book:'호가 지연·누락',scheduler_late:'처리 지연',insufficient_grid_quantity:'수량 부족',stale_marks:'표시가격 지연',margin_or_exposure:'증거금·노출 한도'}[k]||'미체결');
+  const bp=v=>Number.isFinite(v)?'<span class="'+(v>0?'warn':'ok')+'">'+(v>0?'+':'')+fmt(v)+' bp</span>':'—';
+  const tableFor=list=>{
+    if(!list.length)return '<p>기록된 신호가 없습니다.</p>';
+    return table(['신호 시각','전략','종목','주문','돌파선','신호가','모의 체결가','슬리피지','체결 / 요청 수량','수수료 (USDT)','상태'],list.slice().reverse().map(r=>{
+      const v=r.fill;
+      return [date(r.at),r.strategy==='legacy'?'기존 40/20':label(+r.strategy),r.symbol.slice(0,-4),
+        (r.action==='entry'?'진입':'청산')+' · '+(r.side==='buy'?'매수':'매도'),fmt(r.level),fmt(r.reference),fmt(v?.price),bp(v?.bps),
+        (v?v.qty:'—')+' / '+r.requested,fmt(v?.fee,4),v?(v.partial?'부분 체결':'체결')+' · '+v.delay+' ms':r.reason?reason(r.reason):'체결 미확인'];
+    }))+'<details><summary>지연별 예상 체결 비교</summary><p>500 ms가 모의 계좌 반영 기준입니다. 100 ms와 1,000 ms는 비교 추정치이며, 예상가가 있어도 주문이 거절될 수 있습니다.</p>'+
+      table(['시각','전략','종목','신호가','100 ms','500 ms','1,000 ms'],list.slice().reverse().map(r=>[date(r.at),r.strategy==='legacy'?'기존 40/20':label(+r.strategy),r.symbol.slice(0,-4),fmt(r.reference),...[100,500,1000].map(ms=>{
+        const e=r.estimates[ms];return e?(e.reason?reason(e.reason):fmt(e.price)+' · '+bp(e.bps))+'<br><small>경과 '+e.delay+' ms</small>':'—';
+      })]))+'</details>';
+  };
+  const status=$('feedStatus'),box=$('legacyBox');
+  box.hidden=!f||filter!=='0';
+  if(!f){
+    delete $('trades').dataset.view;
+    status.textContent='신호 상세 연동 대기 · 기존 체결 요약만 표시합니다.';
+    const list=fills().filter(r=>filter==='0'||String(r.n)===filter);
+    $('trades').innerHTML=list.length?table(['시각','전략','종목','체결가'],list.reverse().map(r=>[date(r.at),label(r.n),r.symbol,fmt(r.price)])):'';
+    return;
+  }
+  const pending=f.counts.some((n,i)=>n!==data.accounts[i].signals);
+  const lag=age(f.at)>60||pending;
+  status.className=lag?'warn':'';
+  status.textContent=(lag?'동기화 지연 · ':'')+date(f.at)+' KST · 비교 계좌 최근 80개 신호, 기존 계좌 최근 20개 신호까지 표시';
+  const list=filter==='legacy'?f.legacy:f.signals.filter(r=>filter==='0'||filter===r.strategy);
+  for(const [id,items] of [['trades',list],['legacyTrades',f.legacy]]){
+    const node=$(id),html=tableFor(items);
+    if(node.dataset.view!==JSON.stringify(items)||!node.querySelector('details')&&items.length){
+      node.innerHTML=html;
+      node.dataset.view=JSON.stringify(items);
+    }
+  }
 }
 function market(){
   if(!data)return;

@@ -16,8 +16,10 @@
 <div id="graph"><canvas aria-label="두 전략의 누적 수익률 추이"></canvas><output hidden></output></div><p id="coverage"></p></section>
 <section><div class="row"><h2>포지션과 돌파선</h2><small id="quote">바이빗 시세 연결 중</small></div>
 <div id="levels"></div><p>거리 = (기준가 ÷ 최근 체결가 − 1) × 100. 미실현 손익은 표시가격 기준이며 보유 중에는 청산선을 표시합니다.</p></section>
-<section><div class="row"><h2>매매 기록</h2><select id="filter" aria-label="매매 기록 필터"><option value="0">두 전략</option><option value="40">40/20</option><option value="55">55/20</option></select></div><div id="trades"></div>
-<p>신호는 관측된 누적 건수 변화로 표시합니다. 개별 신호가와 체결별 수수료는 원본에 없어 슬리피지는 계산하지 않습니다. 수수료 합계는 계좌별로 표시합니다.</p></section>
+<section><div class="row"><h2>매매 기록</h2><select id="filter" aria-label="매매 기록 필터"><option value="0">비교 계좌 전체</option><option value="40">40/20</option><option value="55">55/20</option><option value="legacy">기존 40/20</option></select></div><p id="feedStatus"></p><div id="trades"></div>
+<p>신호가는 돌파를 감지한 시장 거래 가격입니다. 슬리피지는 신호가 대비 모의 체결 가격으로 계산하며, 양수는 불리한 체결, 음수는 유리한 체결입니다. 1 bp = 0.01%. 수수료는 별도입니다.</p>
+<details id="legacyBox"><summary>기존 40/20 신호·체결 · 비교 제외</summary><div id="legacyTrades"></div></details>
+</section>
 <section><h2>백테스트와 모의 운용</h2><div id="back"></div>
 <p>백테스트는 2022.01.01 ~ 2026.12.15 UTC, 첫 56개 봉 준비 후 시간봉 저가 우선, 편도 비용 0.10%와 과거 펀딩 적용. 모의 운용과 기간이 달라 수익률을 직접 비교하기 어렵습니다. 모의 승률과 PF는 기록이 온전한 경우에만 종료 거래의 비용 차감 전 가격 손익으로 계산합니다.</p></section>
 <section><h2>시스템 상태</h2><div id="system"></div><div id="events"></div><p>15초마다 조회합니다. 공백과 정상 복귀 시각은 대시보드 관측 기준이며 연결 로그의 정확한 복구 시각과 다를 수 있습니다.</p></section>
