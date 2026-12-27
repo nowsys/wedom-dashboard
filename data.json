@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-26T10:31:24+09:00",
+ "generated_at": "2026-12-27T12:43:57+09:00",
  "started": "2026-12-15T16:40:09+09:00",
  "start_equity": 10000,
- "cash": 2252.2799484894867,
+ "cash": 2234.1335012691884,
  "positions": {
   "BTCUSDT": {
-   "qty": 0.08920774586246384,
-   "avg": 43983.142247995114
+   "qty": 0.08978451968806052,
+   "avg": 44014.55629410818
   },
   "ETHUSDT": {
    "qty": 2.789373925672549,
    "avg": 1493.245628253562
   }
  },
- "realized": 383.3976768650367,
- "fees": 36.08322160566031,
+ "realized": 393.54407220499456,
+ "fees": 36.187243908057475,
  "last_wedom": [
   {
    "symbol": "BTCUSDT",
@@ -33,7 +33,7 @@
    "implied_lev": 6.1
   }
  ],
- "last_asof": "12-26 09:55",
+ "last_asof": "12-27 11:57",
  "trades": [
   {
    "t": "2026-12-15T16:40:13+09:00",
@@ -1806,6 +1806,50 @@
      "idea_sl": 1480.11,
      "fib618": 1505.9848,
      "dist_fib618_pct": 5.61
+    }
+   }
+  },
+  {
+   "t": "2026-12-27T11:29:13+09:00",
+   "symbol": "BTCUSDT",
+   "delta_qty": 0.002505,
+   "price": 45133.42488,
+   "fee": 0.06,
+   "wedom_asof": "12-27 10:57",
+   "waveradar": {
+    "4H": {
+     "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "1D": {
+     "error": "<urlopen error [Errno 111] Connection refused>"
+    }
+   }
+  },
+  {
+   "t": "2026-12-27T12:43:55+09:00",
+   "symbol": "BTCUSDT",
+   "delta_qty": -0.001928,
+   "price": 49277.54252,
+   "fee": 0.05,
+   "wedom_asof": "12-27 11:57",
+   "waveradar": {
+    "4H": {
+     "price": 49248.06,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 45605.91,
+     "idea_sl": 44233.52,
+     "fib618": 45605.9054,
+     "dist_fib618_pct": 7.99
+    },
+    "1D": {
+     "price": 49248.06,
+     "elliott": "스윙·조정파 (A-B-C)",
+     "bias": "LONG",
+     "idea_entry": 45600.1,
+     "idea_sl": 44227.0,
+     "fib618": 45600.0998,
+     "dist_fib618_pct": 8.0
     }
    }
   }
