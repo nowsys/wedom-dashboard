@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wedom-dashboard.vercel.app/sitemap.xml
