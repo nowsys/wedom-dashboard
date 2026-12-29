@@ -2,8 +2,13 @@
 // Vercel 서버리스 함수에서 대신 읽어 JSON으로 돌려준다.
 export default async function handler(req, res) {
   try {
-    const r = await fetch("https://coinsect.io/indicators/positions/wedom", {
-      headers: { "User-Agent": "Mozilla/5.0" },
+    // coinsect는 짧은 "Mozilla/5.0" UA를 403으로 막는다(2026-12-28 확인).
+    const r = await fetch("https://coinsect.io/positions/wedom", {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+          "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      },
     });
     const page = await r.text();
     const text = page
