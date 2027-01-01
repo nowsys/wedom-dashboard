@@ -1,0 +1,18 @@
+/* Shared service navigation */
+.suite-bar{background:#101620;border-bottom:1px solid #253041;color:#93a1b5;font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.suite-bar .suite-inner{box-sizing:border-box;display:flex;align-items:center;gap:6px;max-width:1120px;padding:8px 16px;margin:auto}
+.suite-bar a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;white-space:nowrap;border-radius:9px;color:#afbdd1;text-decoration:none;transition:background .15s,color .15s}
+.suite-bar a:hover{background:#1b2330;color:#eef2f6;text-decoration:none}
+.suite-bar a[aria-current]{color:#86b5ff;background:#4d8eff24;box-shadow:inset 0 0 0 1px #4d8eff47}
+.suite-bar a:focus-visible{outline:2px solid #86b5ff;outline-offset:2px}
+.suite-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.suite-bar .suite-en,html:lang(en) .suite-bar .suite-ko{display:none}
+html:lang(en) .suite-bar .suite-en{display:inline}
+@media(max-width:520px){
+ .suite-bar .suite-inner{gap:2px;padding:6px 8px}
+ .suite-bar a{flex:1;padding:0 3px;gap:5px;font-size:13px;min-height:42px}
+ .suite-bar svg{width:15px;height:15px}
+}
+@media(max-width:365px){.suite-bar svg{display:none}.suite-bar a{font-size:12px}}
+
+@media(max-width:480px){main .card:has(>table){overflow-x:auto}}
