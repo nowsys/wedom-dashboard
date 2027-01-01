@@ -1,38 +1,38 @@
 {
- "generated_at": "2027-01-01T10:27:27+09:00",
+ "generated_at": "2027-01-01T10:32:22+09:00",
  "started": "2026-12-18T21:50:39+09:00",
- "last_check": "2027-01-01T10:27:26+09:00",
+ "last_check": "2027-01-01T10:32:21+09:00",
  "start_equity": 10000,
  "whales": [
   {
    "name": "BobbyBigSize",
    "grade": "중",
-   "equity": 10000.85,
-   "ret_pct": 0.01,
+   "equity": 10007.83,
+   "ret_pct": 0.08,
    "realized": 100.54,
    "fees": 30.18,
-   "unreal": -69.5,
-   "long_notional": 4323.58,
-   "short_notional": 5602.85,
-   "exposure_multiple": 6.98,
+   "unreal": -62.53,
+   "long_notional": 4323.42,
+   "short_notional": 5595.72,
+   "exposure_multiple": 6.94,
    "top": [
-    {
-     "coin": "BTC",
-     "side": -1,
-     "notional": 2437.99,
-     "upnl": -47.6
-    },
     {
      "coin": "HYPE",
      "side": 1,
-     "notional": 2437.63,
-     "upnl": 35.47
+     "notional": 2437.11,
+     "upnl": 34.95
+    },
+    {
+     "coin": "BTC",
+     "side": -1,
+     "notional": 2434.62,
+     "upnl": -44.23
     },
     {
      "coin": "SOL",
      "side": -1,
-     "notional": 2437.58,
-     "upnl": -14.32
+     "notional": 2433.24,
+     "upnl": -9.98
     }
    ],
    "n_positions": 16,
@@ -41,20 +41,20 @@
   {
    "name": "0x218a…7da2",
    "grade": "하",
-   "equity": 9452.74,
-   "ret_pct": -5.47,
+   "equity": 9459.28,
+   "ret_pct": -5.41,
    "realized": -210.39,
    "fees": 5.17,
-   "unreal": -331.69,
+   "unreal": -325.16,
    "long_notional": 0,
-   "short_notional": 4727.72,
-   "exposure_multiple": 6.65,
+   "short_notional": 4721.18,
+   "exposure_multiple": 6.6,
    "top": [
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 4727.72,
-     "upnl": -331.69
+     "notional": 4721.18,
+     "upnl": -325.16
     }
    ],
    "n_positions": 1,
@@ -63,32 +63,32 @@
   {
    "name": "0xdf95…7d72",
    "grade": "중하",
-   "equity": 9090.99,
-   "ret_pct": -9.09,
+   "equity": 9098.86,
+   "ret_pct": -9.01,
    "realized": -249.26,
    "fees": 7.78,
-   "unreal": -651.98,
-   "long_notional": 892.88,
-   "short_notional": 7698.92,
-   "exposure_multiple": 9.27,
+   "unreal": -644.11,
+   "long_notional": 891.73,
+   "short_notional": 7689.92,
+   "exposure_multiple": 9.3,
    "top": [
     {
      "coin": "ETH",
      "side": -1,
-     "notional": 2047.33,
-     "upnl": -146.74
+     "notional": 2043.21,
+     "upnl": -142.62
     },
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 2037.54,
-     "upnl": -144.75
+     "notional": 2034.72,
+     "upnl": -141.93
     },
     {
      "coin": "HYPE",
      "side": -1,
-     "notional": 1286.94,
-     "upnl": -82.4
+     "notional": 1286.66,
+     "upnl": -82.12
     }
    ],
    "n_positions": 34,
@@ -97,32 +97,32 @@
   {
    "name": "0xca49…53c8",
    "grade": "중하",
-   "equity": 8985.85,
-   "ret_pct": -10.14,
+   "equity": 9000.87,
+   "ret_pct": -9.99,
    "realized": -618.99,
-   "fees": 15.64,
-   "unreal": -379.52,
+   "fees": 15.67,
+   "unreal": -364.48,
    "long_notional": 0,
-   "short_notional": 8970.49,
-   "exposure_multiple": 3.19,
+   "short_notional": 9013.11,
+   "exposure_multiple": 3.18,
    "top": [
-    {
-     "coin": "BTC",
-     "side": -1,
-     "notional": 3543.25,
-     "upnl": -160.12
-    },
     {
      "coin": "ETH",
      "side": -1,
-     "notional": 3503.47,
-     "upnl": -159.0
+     "notional": 3554.1,
+     "upnl": -151.96
+    },
+    {
+     "coin": "BTC",
+     "side": -1,
+     "notional": 3538.35,
+     "upnl": -155.22
     },
     {
      "coin": "SOL",
      "side": -1,
-     "notional": 1715.8,
-     "upnl": -64.02
+     "notional": 1712.75,
+     "upnl": -60.96
     }
    ],
    "n_positions": 5,
@@ -131,32 +131,32 @@
   {
    "name": "0x45d2…4029",
    "grade": "중",
-   "equity": 8652.68,
-   "ret_pct": -13.47,
+   "equity": 8658.75,
+   "ret_pct": -13.41,
    "realized": -768.56,
    "fees": 21.58,
-   "unreal": -557.18,
+   "unreal": -551.11,
    "long_notional": 0,
-   "short_notional": 8676.16,
-   "exposure_multiple": 9.09,
+   "short_notional": 8670.09,
+   "exposure_multiple": 9.03,
    "top": [
+    {
+     "coin": "HYPE",
+     "side": -1,
+     "notional": 1130.54,
+     "upnl": -23.09
+    },
     {
      "coin": "BTC",
      "side": -1,
-     "notional": 1130.95,
-     "upnl": -17.44
+     "notional": 1129.39,
+     "upnl": -15.87
     },
     {
      "coin": "ETH",
      "side": -1,
-     "notional": 1130.94,
-     "upnl": -23.68
-    },
-    {
-     "coin": "HYPE",
-     "side": -1,
-     "notional": 1130.78,
-     "upnl": -23.33
+     "notional": 1128.67,
+     "upnl": -21.41
     }
    ],
    "n_positions": 21,
